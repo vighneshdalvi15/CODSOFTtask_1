@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rule-Based Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .chatbox {
+            width: 350px;
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #4fc3f7;
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: black;
+        }
+
+        .messages {
+            height: 300px;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .user {
+            color: #4fc3f7;
+            margin-bottom: 8px;
+        }
+
+        .bot {
+            color: #81c784;
+            margin-bottom: 8px;
+        }
+
+        .input-area {
+            display: flex;
+            border-top: 1px solid #333;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px;
+            background: #4fc3f7;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chatbox">
+    <div class="header">Rule-Based Chatbot</div>
+    <div class="messages" id="chat"></div>
+
+    <div class="input-area">
+        <input type="text" id="input" placeholder="Type a message..." />
+        <button onclick="send()">Send</button>
+    </div>
+</div>
+
+<script>
+function getBotResponse(msg) {
+    msg = msg.toLowerCase();
+
+    if (msg === "bye") return "Goodbye! 😊";
+    if (msg.includes("hi") || msg.includes("hello")) return "Hello! How can I help?";
+    if (msg.includes("how are you")) return "I'm doing great!";
+    if (msg.includes("your name")) return "I am a rule-based chatbot.";
+    if (msg.includes("time")) return new Date().toLocaleTimeString();
+    if (msg.includes("date")) return new Date().toLocaleDateString();
+    if (msg.includes("day")) return new Date().toLocaleString('en-us', { weekday:'long' });
+    if (msg.includes("who created you")) return "I was created using rule-based logic.";
+    return "Sorry, I didn't understand that.";
+}
+
+function send() {
+    let input = document.getElementById("input");
+    let chat = document.getElementById("chat");
+
+    if (input.value.trim() === "") return;
+
+    chat.innerHTML += `<div class="user">You: ${input.value}</div>`;
+    chat.innerHTML += `<div class="bot">Bot: ${getBotResponse(input.value)}</div>`;
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>

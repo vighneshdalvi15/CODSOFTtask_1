@@ -1,0 +1,64 @@
+import tkinter as tk
+from datetime import datetime
+
+def bot_reply(msg):
+    msg = msg.lower()
+
+    if msg == "bye":
+        return "Goodbye! Have a great day 😊"
+    elif "hello" in msg or "hi" in msg:
+        return "Hello! How can I help you?"
+    elif "how are you" in msg:
+        return "I'm doing great! Thanks for asking 😊"
+    elif "your name" in msg:
+        return "I am a rule-based chatbot."
+    elif "time" in msg:
+        return datetime.now().strftime("Current time is %H:%M:%S")
+    elif "date" in msg:
+        return datetime.now().strftime("Today's date is %d-%m-%Y") 
+    elif "day" in msg:
+        return datetime.now().strftime("Today is %A")
+    elif "who created you" in msg or "who made you" in msg:
+        return "I was created using Python and rule-based logic."
+    elif "weather" in msg:
+        return "I can't check live weather, but I hope it's nice outside!"
+    else:
+        return "Sorry, I didn't understand that."
+
+def send():
+    user = entry.get()
+    if user.strip() == "":
+        return
+
+    chat.config(state=tk.NORMAL)
+    chat.insert(tk.END, "You: " + user + "\n", "user")
+    chat.insert(tk.END, "Bot: " + bot_reply(user) + "\n\n", "bot")
+    chat.config(state=tk.DISABLED)
+    chat.see(tk.END)
+    entry.delete(0, tk.END)
+
+win = tk.Tk()
+win.title("Rule-Based Chatbot")
+win.geometry("420x520")
+win.configure(bg="#1e1e1e")
+
+chat = tk.Text(
+    win, bg="#121212", fg="white", font=("Segoe UI", 11),
+    state=tk.DISABLED, wrap=tk.WORD
+)
+chat.pack(padx=10, pady=10, fill=tk.BOTH, expand=True)
+
+chat.tag_config("user", foreground="#4fc3f7")
+chat.tag_config("bot", foreground="#81c784")
+
+frame = tk.Frame(win, bg="#1e1e1e")
+frame.pack(fill=tk.X, padx=10, pady=10)
+
+entry = tk.Entry(frame, font=("Segoe UI", 11))
+entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 10))
+entry.bind("<Return>", lambda e: send())
+
+btn = tk.Button(frame, text="Send", bg="#4fc3f7", fg="black", command=send)
+btn.pack(side=tk.RIGHT)
+
+win.mainloop()
